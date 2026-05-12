@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Markdown Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js for Markdown Parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body class="light-theme">
+    <div class="app-container">
+        <header>
+            <div class="brand">
+                <i class="fa-solid fa-pen-nib"></i>
+                <h1>MD<span>Flow</span></h1>
+            </div>
+            <div class="toolbar">
+                <label for="file-upload" class="btn secondary-btn" title="Upload Markdown">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Upload</span>
+                </label>
+                <input type="file" id="file-upload" accept=".md,.txt" hidden>
+                
+                <button id="download-btn" class="btn primary-btn" title="Download Markdown">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download</span>
+                </button>
+
+                <div class="divider"></div>
+
+                <button id="theme-toggle" class="btn icon-btn" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="editor-pane">
+                <div class="pane-header">Editor</div>
+                <textarea id="markdown-input" spellcheck="false" placeholder="Start writing markdown..."></textarea>
+            </section>
+            
+            <section class="preview-pane">
+                <div class="pane-header">Preview</div>
+                <div id="markdown-preview" class="markdown-body"></div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="status-bar">
+                <span id="word-count">Words: 0</span>
+                <span id="char-count">Characters: 0</span>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
